@@ -2,6 +2,22 @@
   "name": "pg-boss-crash-recovery",
   "title": "A crashed pg-boss worker holds its job for 15 minutes",
   "article": "https://fullstack.school/pg-boss-crashed-worker/",
-  "measured": { "on": "", "items": [] },
+  "measured": {
+    "on": "16 Dec 2026 \u00b7 GitHub ubuntu-24.04 runner (AMD EPYC 9V45, 4 vCPU) \u00b7 Node 24.22.3 \u00b7 Postgres 19.0 (embedded) \u00b7 pg-boss 12.42.1 \u00b7 5 crashes per setting",
+    "items": [
+      {
+        "value": "926 s",
+        "label": "from SIGKILL to the job running again with pg-boss's defaults"
+      },
+      {
+        "value": "46 s",
+        "label": "with heartbeatSeconds: 10 and the default 60-second supervise pass"
+      },
+      {
+        "value": "20 s",
+        "label": "with heartbeatSeconds: 10 and a supervise pass every 10 seconds"
+      }
+    ]
+  },
   "tryInXano": false
 }

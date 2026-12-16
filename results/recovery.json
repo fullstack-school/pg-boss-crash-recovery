@@ -1,0 +1,75 @@
+{
+  "machine": {
+    "date": "2026-12-16T23:27:48.519Z",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpus": 4,
+    "os": "Linux 7.0.0-1020-azure",
+    "runnerImage": "20261129.29.1",
+    "node": "v24.22.3",
+    "postgres": "19.0",
+    "pgBoss": "12.42.1",
+    "crashes": 5
+  },
+  "rows": [
+    {
+      "setting": "defaults",
+      "how": "SIGKILL",
+      "seconds": [
+        925.968,
+        939.92,
+        917.924,
+        901.912,
+        959.929
+      ],
+      "median": 925.968
+    },
+    {
+      "setting": "expireInSeconds: 60",
+      "how": "SIGKILL",
+      "seconds": [
+        92.004,
+        94.004,
+        86.009,
+        104.006,
+        66.009
+      ],
+      "median": 92.004
+    },
+    {
+      "setting": "heartbeatSeconds: 10",
+      "how": "SIGKILL",
+      "seconds": [
+        48.014,
+        70.002,
+        46.007,
+        28.008,
+        16.008
+      ],
+      "median": 46.007
+    },
+    {
+      "setting": "heartbeatSeconds: 10, supervise every 10 s",
+      "how": "SIGKILL",
+      "seconds": [
+        12.011,
+        20.008,
+        20.007,
+        20.009,
+        14.008
+      ],
+      "median": 20.007
+    },
+    {
+      "setting": "defaults",
+      "how": "SIGTERM, stop()",
+      "seconds": [
+        32.002,
+        32,
+        32.002,
+        32,
+        32.003
+      ],
+      "median": 32.002
+    }
+  ]
+}

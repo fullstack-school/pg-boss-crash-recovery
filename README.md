@@ -4,6 +4,17 @@
 
 Kills a pg-boss 12 worker with SIGKILL mid-job and times how long the job takes to run again under four queue settings, then tests the double charge and `stop()` on SIGTERM.
 
+```console
+$ npm run bench
+setting                                         median s    min s    max s
+defaults                                           926.0    901.9    959.9
+expireInSeconds: 60                                 92.0     66.0    104.0
+heartbeatSeconds: 10                                46.0     16.0     70.0
+heartbeatSeconds: 10, supervise every 10 s          20.0     12.0     20.0
+defaults, SIGTERM + stop() (30 s timeout)           32.0     32.0     32.0
+5 crashes each · AMD EPYC 9V45 96-Core Processor, 4 CPUs · Node v24.22.3 · Postgres 19.0 · pg-boss 12.42.1
+```
+
 <!-- run -->
 ```console
 $ npm test
@@ -23,7 +34,11 @@ $ npm test
 
 ## What it shows
 
-The timed runs on GitHub's ubuntu-24.04 runner go here once `npm run bench` has run there ([`bench.yml`](.github/workflows/bench.yml)).
+Measured on 16 December 2026 on GitHub's ubuntu-24.04 runner (image 20261129.29.1, AMD EPYC 9V45, 4 vCPUs), Node 24.22.3, an embedded Postgres 19.0 and pg-boss 12.42.1, five crashes per setting, all at once ([`results/recovery.json`](results/recovery.json)). Each number is the time from SIGKILL to the survivor starting the job again.
+
+- With the defaults the job came back after 902 to 960 seconds: `expireInSeconds` (900) runs out, then the job waits for the next supervise pass, which runs every 60 seconds.
+- `heartbeatSeconds: 10` alone took 16 to 70 seconds, because the pass that fails the job still runs once a minute. With the supervise and monitor intervals at 10 seconds it took 12 to 20.
+- A SIGTERM that calls `boss.stop()` with its default 30-second timeout brought the job back after 32 seconds every time: the timeout, then a 2-second poll.
 
 The article is [A crashed pg-boss worker holds its job for 15 minutes](https://fullstack.school/pg-boss-crashed-worker/).
 
