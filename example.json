@@ -1,0 +1,7 @@
+{
+  "name": "pg-boss-crash-recovery",
+  "title": "A crashed pg-boss worker holds its job for 15 minutes",
+  "article": "https://fullstack.school/pg-boss-crashed-worker/",
+  "measured": { "on": "", "items": [] },
+  "tryInXano": false
+}

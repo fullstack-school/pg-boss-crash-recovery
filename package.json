@@ -1,0 +1,29 @@
+{
+  "name": "pg-boss-crash-recovery",
+  "private": true,
+  "type": "module",
+  "description": "SIGKILL a pg-boss worker mid-job and time how long the job takes to run again: the defaults, expireInSeconds, heartbeatSeconds and the supervise interval.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=4 --test-timeout=120000 test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "bench": "node bench/recovery.ts"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "pg-boss": "12.42.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "embedded-postgres": "19.0.0-beta.20",
+    "typescript": "7.0.2"
+  }
+}

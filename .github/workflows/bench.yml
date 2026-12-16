@@ -1,0 +1,29 @@
+# SIGKILLs a worker mid-job under each setting on GitHub's ubuntu-24.04 runner and times how long
+# each job takes to run again. The defaults take about 16 minutes a crash, so this runs by hand.
+name: bench
+on:
+  workflow_dispatch:
+    inputs:
+      crashes:
+        description: Crashes per setting
+        default: '5'
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: lscpu | grep -E 'Model name|^CPU\(s\)'
+      - run: npm run bench
+        env:
+          CRASHES: ${{ inputs.crashes }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery
+          path: results/recovery.json
