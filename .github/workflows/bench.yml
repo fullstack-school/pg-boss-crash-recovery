@@ -27,7 +27,7 @@ jobs:
       - run: npm run bench
         env:
           CRASHES: ${{ inputs.crashes || '5' }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: recovery
           path: results/recovery.json
